@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Update Status",
+  "type": "object",
+  "required": ["status_id", "deployment_id", "device_id", "status"],
+  "properties": {
+    "status_id": {
+      "type": "string",
+      "description": "Unique status record identifier"
+    },
+    "deployment_id": {
+      "type": "string",
+      "description": "Identifier of the associated deployment"
+    },
+    "device_id": {
+      "type": "string",
+      "description": "Identifier of the device"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the status update"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "successful", "failed"],
+      "description": "Current status of the update on the device"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error message if the update failed"
+    }
+  }
+}

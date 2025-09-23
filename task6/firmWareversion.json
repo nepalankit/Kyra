@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Firmware Version",
+  "type": "object",
+  "required": ["version_id", "version", "device_types", "file_info", "status"],
+  "properties": {
+    "version_id": {
+      "type": "string",
+      "description": "Unique identifier for this firmware version"
+    },
+
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Firmware version "
+    },
+    "device_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["camera", "sensor", "actuator"]
+      }
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Release date of this firmware version"
+    },
+    "file_info": {
+      "type": "object",
+      "required": ["file_name", "file_size", "checksum"],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "description": "Name of the firmware file"
+        },
+        "file_size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Size of the firmware file in bytes"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "SHA-256 checksum of the firmware file"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Update Deployment",
+  "type": "object",
+  "required": [
+    "deployment_id",
+    "firmware_version_id",
+    "target_devices",
+    "status"
+  ],
+  "properties": {
+    "deployment_id": {
+      "type": "string",
+      "description": "Unique deployment identifier"
+    },
+
+    "firmware_version_id": {
+      "type": "string",
+      "description": "Identifier of the firmware version to be deployed"
+    },
+    "target_devices": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Device ID of the target device"
+      },
+      "minItems": 1,
+      "description": "List of target devices for this deployment"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled time for the deployment"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "completed", "failed"],
+      "description": "Current status of the deployment"
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "total_devices": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of devices targeted"
+        },
+        "updated_devices": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of devices successfully updated"
+        },
+        "failed_devices": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of devices that failed to update"
+        }
+      },
+      "description": "Progress of the deployment"
+    }
+  }
+}
